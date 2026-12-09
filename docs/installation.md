@@ -31,9 +31,11 @@ isx build --with-parents tpl-keycloak-ai-skills
 isx branch skills-dev --from tpl-keycloak-ai-skills
 ```
 
-Use `tpl-keycloak-ai-skills` to work on this collection. Its checkout includes a Python virtual environment. Run `source .venv/bin/activate` in the sandbox shell before the [collection checks](../AGENTS.md#validate-the-change). To work on Keycloak itself, build and branch `tpl-keycloak` instead. It includes the public checkout, JDK and Podman, with `upstream` for Keycloak and `origin` for the sandbox GitHub account's fork.
+Use `tpl-keycloak-ai-skills` to work on this collection. Its checkout includes a Python virtual environment. Run `source .venv/bin/activate` in the sandbox shell before the [collection checks](../AGENTS.md#validate-the-change).
 
-For private Keycloak work, use `tpl-keycloak-private` with a sandbox GitHub account that can read the private repository. This child of `tpl-keycloak` opens in `~/keycloak-private` and keeps the public checkout at `~/keycloak`.
+For Keycloak development, the [public](../isx/images/tpl-keycloak.yaml) and [private](../isx/images/tpl-keycloak-private.yaml) templates clone the contributor's forks as `origin` and add the corresponding `keycloak` organization repositories as `upstream`. Before building, replace `lhanusov` in each applicable `repos[].url` with the owner of your fork. isx requires a literal clone URL.
+
+Build and branch `tpl-keycloak` for the public checkout, JDK and Podman. For private work, use `tpl-keycloak-private` with a sandbox GitHub account that can read the private fork and upstream repository. This child template opens in `~/keycloak-private` and keeps the public checkout at `~/keycloak`.
 
 All three development templates inherit [Ripwire](../isx/tools/ripwire.yaml) from `tpl-agent`. Their shared `tpl-skills` parent installs Keycloak AI Skills and Superpowers v7.0.2 for Codex, Claude Code and Bob Shell. It copies [isx/AGENTS.md](../isx/AGENTS.md) to `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` and `~/.bob/AGENTS.md` inside the image. The copy comes from the skills repository revision cloned during the build. To pick up a guidance change, rebuild the chosen template with `--with-parents` and start a fresh instance.
 

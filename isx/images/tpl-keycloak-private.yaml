@@ -4,11 +4,10 @@ description: Private Keycloak development with the public checkout available
 parent: tpl-keycloak
 
 repos:
-  - url: https://github.com/keycloak/keycloak-private.git
+  - url: https://github.com/lhanusov/keycloak-private.git
     path: ~/keycloak-private
-    remote: upstream
     remotes:
-      origin: https://github.com/{github.login}/keycloak-private.git
+      upstream: https://github.com/keycloak/keycloak-private.git
     prime:
       - git config --local remote.pushDefault origin
       - git config --local remote.upstream.gh-resolved base
