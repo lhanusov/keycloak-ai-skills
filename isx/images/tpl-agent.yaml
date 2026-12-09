@@ -12,6 +12,7 @@ tools:
   - codex
   - claude
   - bob
+  - ripwire
   - gh
 
 default-action: codex

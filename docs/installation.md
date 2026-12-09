@@ -24,7 +24,7 @@ searchPaths:
   - ~/src/keycloak-ai-skills/isx
 ```
 
-Run `isx templates list -v` and confirm the four `tpl-*` definitions in [isx/images](../isx/images/) resolve to this checkout before building. Search paths can override local definitions with the same names.
+Run `isx templates list -v` and confirm the five definitions in [isx/images](../isx/images/) resolve to this checkout before building. Search paths can override local definitions with the same names.
 
 ```bash
 isx build --with-parents tpl-keycloak-ai-skills
@@ -33,7 +33,9 @@ isx branch skills-dev --from tpl-keycloak-ai-skills
 
 Use `tpl-keycloak-ai-skills` to work on this collection. Its checkout includes a Python virtual environment. Run `source .venv/bin/activate` in the sandbox shell before the [collection checks](../AGENTS.md#validate-the-change). To work on Keycloak itself, build and branch `tpl-keycloak` instead. It includes the public checkout, JDK and Podman, with `upstream` for Keycloak and `origin` for the sandbox GitHub account's fork.
 
-Both templates inherit `tpl-skills`, which installs the skills and copies [isx/AGENTS.md](../isx/AGENTS.md) to `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` and `~/.bob/AGENTS.md` inside the image. The copy comes from the skills repository revision cloned during the build. To pick up a guidance change, rebuild the chosen template with `--with-parents` and start a fresh instance.
+For private Keycloak work, use `tpl-keycloak-private` with a sandbox GitHub account that can read the private repository. This child of `tpl-keycloak` opens in `~/keycloak-private` and keeps the public checkout at `~/keycloak`.
+
+All three development templates inherit [Ripwire](../isx/tools/ripwire.yaml) from `tpl-agent`. Their shared `tpl-skills` parent installs Keycloak AI Skills and Superpowers v7.0.2 for Codex, Claude Code and Bob Shell. It copies [isx/AGENTS.md](../isx/AGENTS.md) to `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` and `~/.bob/AGENTS.md` inside the image. The copy comes from the skills repository revision cloned during the build. To pick up a guidance change, rebuild the chosen template with `--with-parents` and start a fresh instance.
 
 ## Bob IDE and other clients
 

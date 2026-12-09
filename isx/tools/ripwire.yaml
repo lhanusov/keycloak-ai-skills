@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://isx.run/schema/tool.json
+name: ripwire
+description: Ripwire CLI for source and change-impact analysis
+downloads:
+  - arch: x86_64
+    url: https://github.com/redhat-et/ripwire/releases/download/v0.7.1/ripwire-0.7.1-linux-x64.tar.gz
+    sha256: 6fce11ba43842b6be5c5c4b01f2faaa4bd4ef9764e69f1c62ae01a0e8bcda733
+    extract: /opt
+    links:
+      /opt/ripwire-0.7.1-linux-x64/ripwire: /usr/local/bin/ripwire
+  - arch: aarch64
+    url: https://github.com/redhat-et/ripwire/releases/download/v0.7.1/ripwire-0.7.1-linux-arm64.tar.gz
+    sha256: f7da695841c5536ee72595121feca77c79211c34ca271cdd5c06d79451bb08b4
+    extract: /opt
+    links:
+      /opt/ripwire-0.7.1-linux-arm64/ripwire: /usr/local/bin/ripwire
+verify: ripwire --version
