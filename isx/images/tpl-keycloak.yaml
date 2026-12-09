@@ -10,10 +10,11 @@ tools:
   - podman
 
 repos:
-  - url: https://github.com/lhanusov/keycloak.git
+  - url: https://github.com/keycloak/keycloak.git
     path: ~/keycloak
+    remote: upstream
     remotes:
-      upstream: https://github.com/keycloak/keycloak.git
+      origin: https://github.com/{github.login}/keycloak.git
     prime:
       - git config --local remote.pushDefault origin
       - git config --local remote.upstream.gh-resolved base
