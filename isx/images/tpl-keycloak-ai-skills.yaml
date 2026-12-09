@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://isx.run/schema/template.json
+name: tpl-keycloak-ai-skills
+description: Python environment for developing and testing Keycloak AI Skills
+parent: tpl-skills
+
+packages:
+  - python3
+
+repos:
+  - path: ~/keycloak-ai-skills
+    prime:
+      - python3 -m venv .venv
+      - .venv/bin/python -m pip install -r requirements-dev.txt
+
+workdir: ~/keycloak-ai-skills

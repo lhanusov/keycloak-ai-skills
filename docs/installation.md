@@ -15,6 +15,26 @@ These commands require `sha256sum` and `tar`. After extracting, install the dire
 
 For standalone skill locations, see [client support](../skills/add-skill/references/client-support.md). Keep hidden client integration directories when installing the complete plugin.
 
+## Run the skills in an isx sandbox
+
+On a host with [isx](https://isx.run/docs) set up, add this checkout's `isx/` directory to `searchPaths` in `~/.config/incus-spawn/config.yaml`. For example, if you cloned the repository in `~/src`:
+
+```yaml
+searchPaths:
+  - ~/src/keycloak-ai-skills/isx
+```
+
+Run `isx templates list -v` and confirm the four `tpl-*` definitions in [isx/images](../isx/images/) resolve to this checkout before building. Search paths can override local definitions with the same names.
+
+```bash
+isx build --with-parents tpl-keycloak-ai-skills
+isx branch skills-dev --from tpl-keycloak-ai-skills
+```
+
+Use `tpl-keycloak-ai-skills` to work on this collection. Its checkout includes a Python virtual environment. Run `source .venv/bin/activate` in the sandbox shell before the [collection checks](../AGENTS.md#validate-the-change). To work on Keycloak itself, build and branch `tpl-keycloak` instead. It includes the public checkout, JDK and Podman, with `upstream` for Keycloak and `origin` for the sandbox GitHub account's fork.
+
+Both templates inherit `tpl-skills`, which installs the skills and copies [isx/AGENTS.md](../isx/AGENTS.md) to `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` and `~/.bob/AGENTS.md` inside the image. The copy comes from the skills repository revision cloned during the build. To pick up a guidance change, rebuild the chosen template with `--with-parents` and start a fresh instance.
+
 ## Bob IDE and other clients
 
 The Bob Shell extension command installs the Shell integration. Bob IDE uses separate [skill discovery](https://bob.ibm.com/docs/ide/features/skills); install standalone skill folders through the IDE's supported mechanism.

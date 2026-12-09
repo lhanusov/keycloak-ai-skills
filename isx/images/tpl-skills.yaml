@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://isx.run/schema/template.json
+name: tpl-skills
+description: Keycloak AI Skills and sandbox instructions for Codex, Claude Code and Bob Shell
+parent: tpl-agent
+
+repos:
+  - url: https://github.com/lhanusov/keycloak-ai-skills.git
+    path: ~/keycloak-ai-skills
+    prime:
+      - install -Dm644 isx/AGENTS.md ~/.codex/AGENTS.md
+      - install -Dm644 isx/AGENTS.md ~/.claude/CLAUDE.md
+      - install -Dm644 isx/AGENTS.md ~/.bob/AGENTS.md
+      - codex plugin marketplace add "$PWD"
+      - codex plugin add keycloak-ai-skills@keycloak-skills
+      - claude plugin marketplace add "$PWD"
+      - claude plugin install keycloak-ai-skills@keycloak-skills
+      - mkdir -p ~/.bob/skills
+      - cp --recursive --symbolic-link --update=none "$PWD/skills/." ~/.bob/skills/
+
+workdir: "~"
