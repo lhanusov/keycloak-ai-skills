@@ -126,6 +126,7 @@ For other supported clients, ask `Use review-pr to review <pr-url>.` Replace `re
 | Implement a fix | [fix-issue](skills/fix-issue/SKILL.md) | `Use fix-issue to fix <issue-url> in <checkout>.` |
 | Implement a feature | [implement-feature](skills/implement-feature/SKILL.md) | `Use implement-feature to implement <feature-or-design> in <checkout> on <branch>.` |
 | Backport a merged PR | [backport-pr](skills/backport-pr/SKILL.md) | `Use backport-pr to backport <pr-url> to 26.4 and 26.6 in <checkout> and create the PRs.` |
+| Migrate an Arquillian test | [migrate-test](skills/migrate-test/SKILL.md) | `Use migrate-test to migrate <test-class-name>.` |
 | Review a change | [review-pr](skills/review-pr/SKILL.md) | `Use review-pr to review <pr-url>.` |
 | Address review feedback | [address-review](skills/address-review/SKILL.md) | `Use address-review to address feedback on <pr-url> in <checkout>, validate changes, and draft replies.` |
 | Create a skill or revise its workflow | [add-skill](skills/add-skill/SKILL.md) | `Use add-skill to revise when <skill> loads its report template.` |
@@ -137,7 +138,7 @@ Triage and `review-pr` produce drafts. `diagnose-ci` investigates by default and
 
 - [Installation and manual downloads](docs/installation.md)
 - [More examples and review modes](docs/usage.md)
-- [Release notes for 0.5.3](docs/releases/0.5.3.md)
+- [Release notes for 0.5.4](docs/releases/0.5.4.md)
 - [Agent guidance for contributors](AGENTS.md)
 - [Contributing, validation, and releases](CONTRIBUTING.md)
 
