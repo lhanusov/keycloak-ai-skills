@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://isx.run/schema/template.json
+name: tpl-agent
+description: Codex, Claude Code and Bob Shell with shared development tools
+parent: tpl-minimal
+
+packages:
+  - ripgrep
+  - unzip
+  - jq
+
+tools:
+  - codex
+  - claude
+  - bob
+  - ripwire
+  - gh
+
+default-action: codex

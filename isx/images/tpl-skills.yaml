@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://isx.run/schema/template.json
+name: tpl-skills
+description: Keycloak AI Skills and Superpowers for Codex, Claude Code and Bob Shell
+parent: tpl-agent
+
+repos:
+  # Set branch here when the sandbox guidance is still on a feature branch.
+  - url: https://github.com/lhanusov/keycloak-ai-skills.git
+    path: ~/keycloak-ai-skills
+    prime:
+      - install -Dm644 isx/AGENTS.md ~/.codex/AGENTS.md
+      - install -Dm644 isx/AGENTS.md ~/.claude/CLAUDE.md
+      - install -Dm644 isx/AGENTS.md ~/.bob/rules/AGENTS.md
+  - url: https://github.com/lhanusov/keycloak-ai-skills.git
+    branch: v0.5.4
+    path: ~/.local/share/keycloak-ai-skills
+    depth: 1
+    prime:
+      - codex plugin marketplace add "$PWD"
+      - codex plugin add keycloak-ai-skills@keycloak-skills
+      - claude plugin marketplace add "$PWD"
+      - claude plugin install keycloak-ai-skills@keycloak-skills
+      - mkdir -p ~/.bob/skills
+      - cp --recursive --symbolic-link --update=none "$PWD/skills/." ~/.bob/skills/
+  - url: https://github.com/obra/superpowers.git
+    branch: v7.0.2
+    path: ~/superpowers
+    prime:
+      - codex plugin marketplace add "$PWD"
+      - codex plugin add superpowers@superpowers-dev
+      - claude plugin marketplace add "$PWD"
+      - claude plugin install superpowers@superpowers-dev
+      - mkdir -p ~/.bob/skills
+      - cp --recursive --symbolic-link --update=none "$PWD/skills/." ~/.bob/skills/
+
+workdir: "~"

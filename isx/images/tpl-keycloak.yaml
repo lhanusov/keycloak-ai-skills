@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://isx.run/schema/template.json
+name: tpl-keycloak
+description: Public Keycloak checkout for review, CI diagnosis and development
+parent: tpl-skills
+
+packages:
+  - java-25-openjdk-devel
+
+tools:
+  - podman
+
+repos:
+  - url: https://github.com/keycloak/keycloak.git
+    path: ~/keycloak
+    remote: upstream
+    remotes:
+      origin: https://github.com/{github.login}/keycloak.git
+    prime:
+      - git config --local remote.pushDefault origin
+      - git config --local remote.upstream.gh-resolved base
+
+workdir: ~/keycloak
