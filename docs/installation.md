@@ -17,25 +17,55 @@ For standalone skill locations, see [client support](../skills/add-skill/referen
 
 ## Run the skills in an isx sandbox
 
-On a host with [isx](https://isx.run/docs) set up, add this checkout's `isx/` directory to `searchPaths` in `~/.config/incus-spawn/config.yaml`. For example, if you cloned the repository in `~/src`:
+Set up [isx](https://isx.run/docs) 0.6.2 or later on the host. Configure the OpenAI, Claude, Bob and GitHub accounts used by these templates. Add this repository's `isx/` directory to `searchPaths` in `~/.config/incus-spawn/config.yaml`. For a checkout in `~/src`, add:
 
 ```yaml
 searchPaths:
   - ~/src/keycloak-ai-skills/isx
 ```
 
-Run `isx templates list -v` and confirm the five definitions in [isx/images](../isx/images/) resolve to this checkout before building. Search paths can override local definitions with the same names.
+Run `isx templates list -v` and check that the five definitions in [isx/images](../isx/images/) come from this checkout. Later search paths can override definitions with the same names.
+
+### Build and start a sandbox
+
+| Template | Use it for |
+| --- | --- |
+| `tpl-keycloak-ai-skills` | Work on this collection. In `~/keycloak-ai-skills`, run `source .venv/bin/activate` before the [collection checks](../AGENTS.md#validate-the-change). |
+| `tpl-keycloak` | Work on public Keycloak with a JDK and Podman. Git uses `upstream` for Keycloak and `origin` for the sandbox GitHub account's fork. |
+| `tpl-keycloak-private` | Work on private Keycloak from `~/keycloak-private`, with the public checkout at `~/keycloak`. The sandbox GitHub account needs access to the private repository. |
+
+For example, build the collection template and open a shell in a new sandbox.
 
 ```bash
 isx build --with-parents tpl-keycloak-ai-skills
-isx branch skills-dev --from tpl-keycloak-ai-skills
+isx branch skills-dev --from tpl-keycloak-ai-skills --shell
 ```
 
-Use `tpl-keycloak-ai-skills` to work on this collection. Its checkout includes a Python virtual environment. Run `source .venv/bin/activate` in the sandbox shell before the [collection checks](../AGENTS.md#validate-the-change). To work on Keycloak itself, build and branch `tpl-keycloak` instead. It includes the public checkout, JDK and Podman, with `upstream` for Keycloak and `origin` for the sandbox GitHub account's fork.
+### Upgrade templates
 
-For private Keycloak work, use `tpl-keycloak-private` with a sandbox GitHub account that can read the private repository. This child of `tpl-keycloak` opens in `~/keycloak-private` and keeps the public checkout at `~/keycloak`.
+Run the upgrade command on the isx host from the clean checkout configured in `searchPaths`. It fast-forwards that checkout from its upstream branch, then rebuilds the collection and public Keycloak templates when the checkout revision changes. It records a successful build and retries a failed build on the next run.
 
-All three development templates inherit [Ripwire](../isx/tools/ripwire.yaml) from `tpl-agent`. Their shared `tpl-skills` parent installs Keycloak AI Skills and Superpowers v7.0.2 for Codex, Claude Code and Bob Shell. It copies [isx/AGENTS.md](../isx/AGENTS.md) to `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` and `~/.bob/AGENTS.md` inside the image. The copy comes from the skills repository revision cloned during the build. To pick up a guidance change, rebuild the chosen template with `--with-parents` and start a fresh instance.
+```bash
+bash ~/src/keycloak-ai-skills/isx/upgrade-templates.sh
+```
+
+Pass template names to choose which sandboxes to rebuild. Include `tpl-keycloak-private` only on hosts whose sandbox account can read the private repository.
+
+Branch a fresh sandbox to try the upgraded template. Existing sandboxes keep their installed versions and work.
+
+To automate upgrades, schedule the same command as the host user who runs isx after trying it manually. For example, this crontab entry checks daily at 06:00. Adjust the checkout path and make sure the scheduler's `PATH` includes Git and isx.
+
+```cron
+0 6 * * * bash "$HOME/src/keycloak-ai-skills/isx/upgrade-templates.sh" >> "$HOME/keycloak-isx-upgrade.log" 2>&1
+```
+
+For a manual rebuild of the same revision, use `isx build --with-parents <template>`.
+
+### Where installed versions come from
+
+[`tpl-skills.yaml`](../isx/images/tpl-skills.yaml) pins the Keycloak AI Skills and Superpowers release tags used by Codex, Claude Code and Bob Shell. Keycloak AI Skills installs from a separate release checkout, so the development checkout at `~/keycloak-ai-skills` is available for editing. [`ripwire.yaml`](../isx/tools/ripwire.yaml) pins the Ripwire downloads and their checksums for both architectures. To roll out a new version, update the release tag or the Ripwire URLs, checksums and link paths in the definitions. The next upgrade run picks up those changes.
+
+During the build, isx copies [the sandbox guidance](../isx/AGENTS.md) from the development checkout into `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` and `~/.bob/rules/AGENTS.md` in the image. Bob Shell reads its copy as a global rule.
 
 ## Bob IDE and other clients
 
