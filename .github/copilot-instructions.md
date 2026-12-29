@@ -27,6 +27,7 @@ Keep task-specific judgment and completion criteria in the owning skill.
 - Preserve unrelated staged and unstaged work.
 - Keep each skill's runtime resources inside `skills/<name>/`; standalone skills must work without sibling skills or the collection's `shared/` directory.
 - Edit shared instructions in `shared/`, register consumers in `scripts/sync-shared.py`, and run `python scripts/sync-shared.py --write` to refresh generated references.
+- After changing files in any skill, run `python scripts/sync-shared.py --write` to refresh the generated OpenCode catalog in `skills/index.json`.
 - Update the README catalog and `BOB.md` routing when adding a skill or changing its purpose; keep their routing consistent with the skill's description.
 - Keep client-specific configuration in its adapter files and shared workflows portable across clients.
 - Edit repository guidance here in `AGENTS.md`, then run `python scripts/sync-shared.py --write` to refresh `.github/copilot-instructions.md`.

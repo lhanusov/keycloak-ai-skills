@@ -1,6 +1,8 @@
-"""Check or refresh generated skill references and agent guidance (Python 3.10+)."""
+"""Check or refresh generated skill references, agent guidance, and the skill catalog (Python 3.10+)."""
 
 import argparse
+import hashlib
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,7 +50,57 @@ def sync(root: Path, write: bool = False) -> list[str]:
                                   "run python scripts/sync-shared.py --write")
             except (OSError, ValueError, RuntimeError) as exc:
                 errors.append(f"{target.relative_to(root)}: {exc}")
+    errors.extend(sync_catalog(root, write))
     return errors
+
+
+def skill_files(skill: Path) -> list[Path]:
+    # Sort by the POSIX string: Path ordering is case-insensitive on Windows.
+    return sorted((path for path in skill.rglob("*") if path.is_file() and path.suffix != ".pyc"
+                   and not any(part.startswith(".") or part == "__pycache__"
+                               for part in path.relative_to(skill).parts)),
+                  key=lambda path: path.relative_to(skill).as_posix())
+
+
+def catalog(skills: Path) -> str:
+    """Build the OpenCode HTTP skill catalog; each version is a digest of the skill's files."""
+    entries = []
+    for skill in sorted(skills.iterdir(), key=lambda path: path.name):
+        if not skill.is_dir() or skill.name.startswith(".") or not (skill / "SKILL.md").is_file():
+            continue
+        if not skill.resolve().is_relative_to(skills.resolve()):
+            raise ValueError(f"{skill.name} resolves outside the repository")
+        digest = hashlib.sha256()
+        files = []
+        for path in skill_files(skill):
+            if not path.resolve().is_relative_to(skill.resolve()):
+                raise ValueError(f"{path.relative_to(skills)} resolves outside the repository")
+            relative = path.relative_to(skill).as_posix()
+            # Normalize line endings so checkouts with CRLF conversion produce the same version.
+            digest.update(relative.encode() + b"\0" + path.read_bytes().replace(b"\r\n", b"\n") + b"\0")
+            files.append(relative)
+        entries.append({"name": skill.name, "version": digest.hexdigest()[:12], "files": files})
+    return json.dumps({"skills": entries}, indent=2) + "\n"
+
+
+def sync_catalog(root: Path, write: bool) -> list[str]:
+    skills = root / "skills"
+    target = skills / "index.json"
+    try:
+        if not skills.is_dir():
+            return []
+        if not skills.resolve().is_relative_to(root) or not target.resolve().is_relative_to(root):
+            raise ValueError("catalog resolves outside the repository")
+        if target.is_symlink():
+            raise ValueError("generated catalog must not be a symlink")
+        expected = catalog(skills).encode()
+        if write:
+            target.write_bytes(expected)
+        elif not target.is_file() or target.read_bytes().replace(b"\r\n", b"\n") != expected:
+            return [f"{target.relative_to(root)}: missing or stale; run python scripts/sync-shared.py --write"]
+    except (OSError, ValueError, RuntimeError) as exc:
+        return [f"{target.relative_to(root)}: {exc}"]
+    return []
 
 
 def main() -> int:
