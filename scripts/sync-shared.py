@@ -55,15 +55,17 @@ def sync(root: Path, write: bool = False) -> list[str]:
 
 
 def skill_files(skill: Path) -> list[Path]:
-    return sorted(path for path in skill.rglob("*") if path.is_file() and path.suffix != ".pyc"
-                  and not any(part.startswith(".") or part == "__pycache__"
-                              for part in path.relative_to(skill).parts))
+    # Sort by the POSIX string: Path ordering is case-insensitive on Windows.
+    return sorted((path for path in skill.rglob("*") if path.is_file() and path.suffix != ".pyc"
+                   and not any(part.startswith(".") or part == "__pycache__"
+                               for part in path.relative_to(skill).parts)),
+                  key=lambda path: path.relative_to(skill).as_posix())
 
 
 def catalog(skills: Path) -> str:
     """Build the OpenCode HTTP skill catalog; each version is a digest of the skill's files."""
     entries = []
-    for skill in sorted(skills.iterdir()):
+    for skill in sorted(skills.iterdir(), key=lambda path: path.name):
         if not skill.is_dir() or skill.name.startswith(".") or not (skill / "SKILL.md").is_file():
             continue
         if not skill.resolve().is_relative_to(skills.resolve()):
