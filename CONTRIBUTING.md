@@ -37,7 +37,7 @@ These repository entry points are separate from the portable workflows packaged 
 
 Follow [add-skill](skills/add-skill/SKILL.md). Keep each skill portable: runtime references must stay inside its own directory. Update the README skill table and `BOB.md` routing when adding a collection skill; no new plugin or manifest entry is needed.
 
-After adding, changing, or removing any file in a skill, run `python scripts/sync-shared.py --write` to refresh `skills/index.json`. OpenCode downloads skills through this catalog and refreshes a skill only when its version changes, so each version is a digest of the skill's files.
+After adding, changing, or removing any file in a skill, run `python scripts/sync-shared.py --write` to refresh `skills/index.json`. The catalog uses a digest of each skill's files as its cache version within a catalog URL.
 
 For shared guidance, edit the canonical file in `shared/`. Register any new consumer in `CONSUMERS` in `scripts/sync-shared.py`, then refresh the packaged copies:
 
@@ -64,7 +64,7 @@ Use the [offline scenario guide](docs/skill-validation.md) when changing authori
 
 ## Release
 
-1. Set the same version in `plugin.json`, `.claude-plugin/plugin.json`, `gemini-extension.json`, and `bob-extension.json`. Keep their shared descriptions consistent and update the current-version sentence in `README.md`. Marketplace catalogs have no version field.
+1. Set the same version in `plugin.json`, `.claude-plugin/plugin.json`, `gemini-extension.json`, and `bob-extension.json`. Keep their shared descriptions consistent. In `README.md`, update the current-version sentence and the release tag in the OpenCode catalog URL. Marketplace catalogs have no version field.
 2. Prepare `docs/releases/X.Y.Z.md` with user-visible changes, validation evidence and known limitations. Keep links usable in both the repository and the GitHub release body; avoid relative links in these notes. Update the README release-note link.
 3. Run validation, commit the changes, and push them to the default branch.
 4. Open **Actions → Release → Run workflow**, select the default branch, and enter the committed version as `X.Y.Z` without a `v` prefix.

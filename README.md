@@ -82,13 +82,13 @@ gemini extensions update keycloak-ai-skills
 <details>
 <summary>OpenCode</summary>
 
-Install by adding the skill catalog to `~/.config/opencode/opencode.jsonc`:
+Once the release is published, add its skill catalog to `~/.config/opencode/opencode.jsonc`:
 
 ```jsonc
-"skills": ["https://raw.githubusercontent.com/lhanusov/keycloak-ai-skills/main/skills/"]
+"skills": ["https://raw.githubusercontent.com/lhanusov/keycloak-ai-skills/refs/tags/v0.5.5/skills/"]
 ```
 
-Upgrades need no action: OpenCode downloads a skill again when its version in the catalog changes.
+To upgrade, replace the tag in the URL with a newer published release tag and restart OpenCode. The tag keeps the catalog and its files on the same revision.
 
 </details>
 
