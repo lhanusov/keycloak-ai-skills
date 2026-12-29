@@ -80,6 +80,19 @@ gemini extensions update keycloak-ai-skills
 </details>
 
 <details>
+<summary>OpenCode</summary>
+
+Install by adding the skill catalog to `~/.config/opencode/opencode.jsonc`:
+
+```jsonc
+"skills": ["https://raw.githubusercontent.com/lhanusov/keycloak-ai-skills/main/skills/"]
+```
+
+Upgrades need no action: OpenCode downloads a skill again when its version in the catalog changes.
+
+</details>
+
+<details>
 <summary>IBM Bob Shell</summary>
 
 Install:

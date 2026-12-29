@@ -1,6 +1,7 @@
 """Verify generated guidance maintenance and standalone skill relocation."""
 
 import importlib.util
+import json
 import shutil
 import tempfile
 import unittest
@@ -61,6 +62,36 @@ class SharedTests(unittest.TestCase):
         self.assertEqual(shared.sync(self.root, write=True), [])
         self.assertTrue(target.read_bytes().endswith(source.read_bytes()))
         self.assertEqual(shared.sync(self.root), [])
+
+    def test_catalog_lists_skill_files_and_versions_their_content(self):
+        skill = self.root / "skills/sample-skill"
+        (skill / "scripts/__pycache__").mkdir(parents=True)
+        (skill / "SKILL.md").write_text("---\nname: sample-skill\ndescription: Test\n---\n", encoding="utf-8")
+        (skill / "scripts/check.py").write_text("print('ok')\n", encoding="utf-8")
+        (skill / "scripts/__pycache__/check.cpython-312.pyc").write_bytes(b"cache")
+        (skill / ".hidden").write_text("hidden\n", encoding="utf-8")
+        (self.root / "skills/no-skill").mkdir()
+        self.assertEqual(shared.sync(self.root, write=True), [])
+        catalog = json.loads((self.root / "skills/index.json").read_text(encoding="utf-8"))
+        entry = next(entry for entry in catalog["skills"] if entry["name"] == "sample-skill")
+        self.assertEqual(entry["files"], ["SKILL.md", "scripts/check.py"])
+        self.assertNotIn("no-skill", [entry["name"] for entry in catalog["skills"]])
+
+        (skill / "scripts/check.py").write_text("print('changed')\n", encoding="utf-8")
+        self.assertEqual(shared.sync(self.root), ["skills/index.json: missing or stale; "
+                                                  "run python scripts/sync-shared.py --write"])
+        self.assertEqual(shared.sync(self.root, write=True), [])
+        updated = json.loads((self.root / "skills/index.json").read_text(encoding="utf-8"))
+        self.assertNotEqual(next(e for e in updated["skills"] if e["name"] == "sample-skill")["version"],
+                            entry["version"])
+
+    def test_catalog_version_ignores_line_endings(self):
+        skill = self.root / "skills/sample-skill"
+        skill.mkdir(parents=True)
+        (skill / "SKILL.md").write_bytes(b"---\nname: sample-skill\n---\nBody\n")
+        lf = shared.catalog(self.root / "skills")
+        (skill / "SKILL.md").write_bytes(b"---\r\nname: sample-skill\r\n---\r\nBody\r\n")
+        self.assertEqual(shared.catalog(self.root / "skills"), lf)
 
     def test_collection_has_current_copies(self):
         self.assertEqual(shared.sync(ROOT), [])

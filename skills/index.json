@@ -1,0 +1,145 @@
+{
+  "skills": [
+    {
+      "name": "add-skill",
+      "version": "b921da4c7bfe",
+      "files": [
+        "SKILL.md",
+        "assets/skill-template.md",
+        "references/behavioral-checks.md",
+        "references/client-support.md",
+        "references/github-cli.md",
+        "scripts/requirements.txt",
+        "scripts/validate_skill.py"
+      ]
+    },
+    {
+      "name": "address-review",
+      "version": "668b614663f3",
+      "files": [
+        "SKILL.md",
+        "references/evidence.md",
+        "references/github-cli.md",
+        "references/ripwire.md",
+        "references/security-handling.md"
+      ]
+    },
+    {
+      "name": "backport-pr",
+      "version": "68fe5e61ae69",
+      "files": [
+        "SKILL.md",
+        "references/evidence.md",
+        "references/github-cli.md",
+        "references/script-workflow.md",
+        "references/security-handling.md"
+      ]
+    },
+    {
+      "name": "diagnose-ci",
+      "version": "af6424386358",
+      "files": [
+        "SKILL.md",
+        "references/evidence.md",
+        "references/github-cli.md",
+        "references/keycloak-ci.md",
+        "references/ripwire.md",
+        "references/security-handling.md"
+      ]
+    },
+    {
+      "name": "fix-issue",
+      "version": "9f6f16804c3c",
+      "files": [
+        "SKILL.md",
+        "references/evidence.md",
+        "references/github-cli.md",
+        "references/ripwire.md",
+        "references/security-fixes.md",
+        "references/security-handling.md"
+      ]
+    },
+    {
+      "name": "implement-feature",
+      "version": "a436acd9e30d",
+      "files": [
+        "SKILL.md",
+        "references/evidence.md",
+        "references/github-cli.md",
+        "references/keycloak-development.md",
+        "references/ripwire.md",
+        "references/security-handling.md"
+      ]
+    },
+    {
+      "name": "migrate-test",
+      "version": "e8171c842818",
+      "files": [
+        "SKILL.md",
+        "references/evidence.md",
+        "references/junit-and-execution.md",
+        "references/migration-failures.md",
+        "references/oauth-and-events.md",
+        "references/resources-and-lifecycle.md",
+        "references/ripwire.md",
+        "references/server-and-support-code.md",
+        "references/ui-migration.md"
+      ]
+    },
+    {
+      "name": "review-pr",
+      "version": "b8c565256e83",
+      "files": [
+        "SKILL.md",
+        "assets/review-report.md",
+        "references/evidence.md",
+        "references/feature-review.md",
+        "references/github-cli.md",
+        "references/review-guidance.md",
+        "references/ripwire.md",
+        "references/security-handling.md",
+        "references/security-review.md"
+      ]
+    },
+    {
+      "name": "triage-bug",
+      "version": "d0d33b06dc3f",
+      "files": [
+        "SKILL.md",
+        "assets/report-template.md",
+        "references/automation-notes.md",
+        "references/duplicate-search.md",
+        "references/evidence.md",
+        "references/github-cli.md",
+        "references/keycloak-workflow.md",
+        "references/ripwire.md",
+        "references/security-handling.md",
+        "references/triage-guidance.md"
+      ]
+    },
+    {
+      "name": "triage-cve",
+      "version": "b95d2cf2b2cb",
+      "files": [
+        "SKILL.md",
+        "assets/report-template.md",
+        "references/duplicate-search.md",
+        "references/evidence.md",
+        "references/github-cli.md",
+        "references/ripwire.md",
+        "references/scoring.md",
+        "references/security-handling.md",
+        "references/security-workflow.md",
+        "references/triage-guidance.md"
+      ]
+    },
+    {
+      "name": "update-skill",
+      "version": "49246e129dfb",
+      "files": [
+        "SKILL.md",
+        "references/github-cli.md"
+      ]
+    }
+  ]
+}

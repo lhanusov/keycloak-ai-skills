@@ -14,6 +14,7 @@ The instructions follow [Agent Skills](https://agentskills.io/specification), an
 | `.claude-plugin/` | Claude and Copilot integration |
 | `gemini-extension.json` | Gemini CLI integration |
 | `bob-extension.json` and `BOB.md` | Bob Shell integration and routing |
+| `skills/index.json` | Generated OpenCode skill catalog |
 | `tests/` | Structural tests and behavioral scenarios |
 
 For user setup and discovery, see [installation](docs/installation.md).
@@ -35,6 +36,8 @@ These repository entry points are separate from the portable workflows packaged 
 ## Add or change a skill
 
 Follow [add-skill](skills/add-skill/SKILL.md). Keep each skill portable: runtime references must stay inside its own directory. Update the README skill table and `BOB.md` routing when adding a collection skill; no new plugin or manifest entry is needed.
+
+After adding, changing, or removing any file in a skill, run `python scripts/sync-shared.py --write` to refresh `skills/index.json`. OpenCode downloads skills through this catalog and refreshes a skill only when its version changes, so each version is a digest of the skill's files.
 
 For shared guidance, edit the canonical file in `shared/`. Register any new consumer in `CONSUMERS` in `scripts/sync-shared.py`, then refresh the packaged copies:
 

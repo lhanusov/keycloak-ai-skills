@@ -31,4 +31,4 @@ Other Agent Skills clients can use the same skill folders through their own inst
 
 Passing repository checks does not confirm that your client has loaded the skills.
 
-Client documentation: [Codex plugins](https://developers.openai.com/plugins/build/plugins), [Claude plugin commands](https://code.claude.com/docs/en/plugins/cli-reference), [Copilot plugin commands](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference), [Gemini extensions](https://geminicli.com/docs/extensions/reference/), and [Bob IDE skills](https://bob.ibm.com/docs/ide/features/skills).
+Client documentation: [Codex plugins](https://developers.openai.com/plugins/build/plugins), [Claude plugin commands](https://code.claude.com/docs/en/plugins/cli-reference), [Copilot plugin commands](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference), [Gemini extensions](https://geminicli.com/docs/extensions/reference/), [OpenCode skill catalogs](https://opencode.ai/docs/skills/#catalogs), and [Bob IDE skills](https://bob.ibm.com/docs/ide/features/skills).
