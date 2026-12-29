@@ -49,7 +49,7 @@
     },
     {
       "name": "fix-issue",
-      "version": "9f6f16804c3c",
+      "version": "03d94299f9b7",
       "files": [
         "SKILL.md",
         "references/evidence.md",
@@ -61,7 +61,7 @@
     },
     {
       "name": "implement-feature",
-      "version": "a436acd9e30d",
+      "version": "710ad1318c78",
       "files": [
         "SKILL.md",
         "references/evidence.md",

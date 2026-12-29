@@ -1,6 +1,6 @@
 # Keycloak AI Skills
 
-AI skills to investigate Keycloak issues and CI failures, assess security reports, implement fixes and features, review PRs and address feedback, backport changes, and maintain skill guidance. The current package version is `0.5.5`.
+AI skills to investigate Keycloak issues and CI failures, assess security reports, implement fixes and features, review PRs and address feedback, backport changes, and maintain skill guidance. The current package version is `0.5.6`.
 
 ## Quick start
 
@@ -85,7 +85,7 @@ gemini extensions update keycloak-ai-skills
 Once the release is published, add its skill catalog to `~/.config/opencode/opencode.jsonc`:
 
 ```jsonc
-"skills": ["https://raw.githubusercontent.com/lhanusov/keycloak-ai-skills/refs/tags/v0.5.5/skills/"]
+"skills": ["https://raw.githubusercontent.com/lhanusov/keycloak-ai-skills/refs/tags/v0.5.6/skills/"]
 ```
 
 To upgrade, replace the tag in the URL with a newer published release tag and restart OpenCode. The tag keeps the catalog and its files on the same revision.
@@ -151,7 +151,7 @@ Triage and `review-pr` produce drafts. `diagnose-ci` investigates by default and
 
 - [Installation and manual downloads](docs/installation.md)
 - [More examples and review modes](docs/usage.md)
-- [Release notes for 0.5.5](docs/releases/0.5.5.md)
+- [Release notes for 0.5.6](docs/releases/0.5.6.md)
 - [Agent guidance for contributors](AGENTS.md)
 - [Contributing, validation, and releases](CONTRIBUTING.md)
 
