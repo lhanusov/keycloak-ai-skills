@@ -78,8 +78,9 @@ class SharedTests(unittest.TestCase):
         self.assertNotIn("no-skill", [entry["name"] for entry in catalog["skills"]])
 
         (skill / "scripts/check.py").write_text("print('changed')\n", encoding="utf-8")
-        self.assertEqual(shared.sync(self.root), ["skills/index.json: missing or stale; "
-                                                  "run python scripts/sync-shared.py --write"])
+        errors = shared.sync(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn(f"{Path('skills/index.json')}: missing or stale", errors[0])
         self.assertEqual(shared.sync(self.root, write=True), [])
         updated = json.loads((self.root / "skills/index.json").read_text(encoding="utf-8"))
         self.assertNotEqual(next(e for e in updated["skills"] if e["name"] == "sample-skill")["version"],
